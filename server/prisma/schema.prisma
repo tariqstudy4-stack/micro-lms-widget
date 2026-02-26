@@ -1,0 +1,128 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// SQLite doesn't support enums natively, using strings with comments
+// enum Role { ADMIN, STUDENT }
+// enum ModuleType { VIDEO, TEXT, QUIZ }
+// enum QuestionType { MCQ, TF }
+
+model Tenant {
+  id        String   @id @default(uuid())
+  name      String
+  slug      String   @unique
+  domain    String?
+  users     User[]
+  courses   Course[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model User {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  name          String
+  role          String         @default("STUDENT")
+  tenantId      String
+  tenant        Tenant         @relation(fields: [tenantId], references: [id])
+  quizAttempts  QuizAttempt[]
+  certificates  Certificate[]
+  progress      UserProgress[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Course {
+  id           String        @id @default(uuid())
+  title        String
+  description  String?
+  tenantId     String
+  tenant       Tenant        @relation(fields: [tenantId], references: [id])
+  modules      Module[]
+  certificates Certificate[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Module {
+  id        String         @id @default(uuid())
+  title     String
+  content   String?        // Video URL or HTML
+  type      String         // VIDEO, TEXT, QUIZ
+  order     Int
+  courseId  String
+  course    Course         @relation(fields: [courseId], references: [id])
+  quiz      Quiz?
+  progress  UserProgress[]
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@unique([courseId, order])
+}
+
+model Quiz {
+  id           String        @id @default(uuid())
+  moduleId     String        @unique
+  module       Module        @relation(fields: [moduleId], references: [id])
+  passingScore Int           @default(80)
+  maxAttempts  Int           @default(5)
+  questions    Question[]
+  attempts     QuizAttempt[]
+}
+
+model Question {
+  id      String         @id @default(uuid())
+  text    String
+  type    String         // MCQ, TF
+  quizId  String
+  quiz    Quiz           @relation(fields: [quizId], references: [id])
+  options AnswerOption[]
+}
+
+model AnswerOption {
+  id         String   @id @default(uuid())
+  text       String
+  isCorrect  Boolean
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id])
+}
+
+model QuizAttempt {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  quizId      String
+  quiz        Quiz     @relation(fields: [quizId], references: [id])
+  score       Int
+  passed      Boolean
+  completedAt DateTime @default(now())
+}
+
+model UserProgress {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  moduleId  String
+  module    Module   @relation(fields: [moduleId], references: [id])
+  completed Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, moduleId])
+}
+
+model Certificate {
+  id       String   @id @default(uuid())
+  userId   String
+  user     User     @relation(fields: [userId], references: [id])
+  courseId String
+  course   Course   @relation(fields: [courseId], references: [id])
+  uuid     String   @unique @default(uuid())
+  issuedAt DateTime @default(now())
+
+  @@unique([userId, courseId])
+}

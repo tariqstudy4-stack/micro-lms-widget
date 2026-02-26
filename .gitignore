@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.npm/
+
+# Build outputs
+dist/
+build/
+*.iife.js
+
+# Environment variables
+.env
+.env.local
+
+# Databases (SQLite)
+server/prisma/dev.db
+server/prisma/dev.db-journal
+
+# IDE and System files
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+
+# Temp files
+/tmp/
+.gemini/
+gen_token.js
+update_site.js

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Third-Party Host Site | Shadow DOM Test</title>
+
+    <!-- HOSTILE CSS: Designed to break un-isolated widgets -->
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive;
+            /* Ugly font for testing */
+            background-color: #f0f0f0;
+            padding: 50px;
+            color: red !important;
+            /* Forces all text in parent to red */
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        /* Hostile button styles */
+        button {
+            background-color: limegreen !important;
+            color: black !important;
+            font-size: 30px !important;
+            padding: 20px !important;
+            border: 5px solid darkgreen !important;
+            border-radius: 50px !important;
+            text-transform: uppercase !important;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .lms-wrapper {
+            margin-top: 50px;
+            border: 2px solid #ccc;
+            padding: 20px;
+            background: #eee;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Welcome to My Blog (Parent Site)</h1>
+        <p>
+            This page represents a third-party website, like a WordPress blog or a corporate portal.
+            It has its own global styles that are quite aggressive (red text, giant green buttons).
+        </p>
+
+        <button id="host-button">I am a Host Button</button>
+
+        <div class="lms-wrapper">
+            <h2>Below is the Isolated LMS Widget:</h2>
+            <p>If the Shadow DOM is working, the buttons inside the widget should remain <strong>Gold/Slate</strong> and
+                the text should be <strong>White</strong>, unaffected by the parent's red text and green buttons.</p>
+
+            <!-- LMS WIDGET ROOT -->
+            <div id="lms-widget-root"
+                data-jwt="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJjZDU0YWZiMS0xYTIzLTRkMTMtODUyZS1lMDY1ZjM3YTk1NjEiLCJ0ZW5hbnRJZCI6IjU5ZTk3YjcxLWEyNGQtNDg0NS1hZGFjLWU2MTBkOWVjOGIwNCIsInJvbGUiOiJTVFVERU5UIiwiaWF0IjoxNzcyMTQwNjc1LCJleHAiOjE3NzI3NDU0NzV9.-p2IziRBxr7nDGY6_jS9PLkOk5rS8NpxKKB5xLDyXBg">
+            </div>
+        </div>
+
+        <p style="margin-top: 40px;">End of blog content.</p>
+    </div>
+
+    <!-- Inject the compiled LMS Widget -->
+    <!-- After running 'npm run build' in the client folder, Vite generates 'dist/lms-widget.iife.js' -->
+    <script src="client/dist/lms-widget.iife.js"></script>
+</body>
+
+</html>

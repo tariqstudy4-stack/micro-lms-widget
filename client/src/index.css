@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+:host {
+  display: block;
+  all: initial;
+  /* Reset all inherited styles */
+  font-family: sans-serif;
+  /* Default fallback */
+}
+
+/* Ensure the React container is visible */
+#lms-app-inner {
+  all: initial;
+  display: block;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  color: white;
+  background-color: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
