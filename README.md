@@ -5,7 +5,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.0-38B2AC.svg)](https://tailwindcss.com/)
 [![Prisma](https://img.shields.io/badge/Prisma-ORM-2D3748.svg)](https://www.prisma.io/)
 
-A state-of-the-art, **full-stack embeddable Learning Management System (LMS) widget** designed for seamless integration into any third-party website. Engineered with **Shadow DOM** for perfect style encapsulation and a premium "Deep Slate & Gold" aesthetic.
+A  **full-stack embeddable Learning Management System (LMS) widget** designed for seamless integration into any third-party website. Engineered with **Shadow DOM** for perfect style encapsulation and a premium "Deep Slate & Gold" aesthetic.
 
 ---
 
